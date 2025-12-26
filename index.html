@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Prep 2026</title>
+
+<style>
+:root{
+  --bg:#050505;
+  --card:#0d0d0d;
+  --border:#1f1f1f;
+  --accent:#00d9ff;
+  --accent2:#5affff;
+  --text:#e8f0ff;
+  --muted:#8aa0b8;
+  --success:#00ff9c;
+}
+
+.light{
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --border:#d0d6ff;
+  --accent:#3b5cff;
+  --accent2:#00aaff;
+  --text:#0f172a;
+  --muted:#555;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Segoe UI,system-ui;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  padding:28px;
+  transition:.3s;
+}
+
+h1{
+  text-align:center;
+  font-size:36px;
+  letter-spacing:2px;
+}
+
+.top{
+  max-width:1200px;
+  margin:20px auto 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.toggle,.nav-btn{
+  cursor:pointer;
+  padding:8px 16px;
+  border:1px solid var(--accent);
+  border-radius:6px;
+  background:transparent;
+  color:var(--accent);
+  font-weight:600;
+}
+
+.nav-btn:hover,.toggle:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+.box{
+  max-width:1200px;
+  margin:0 auto 28px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+
+.progress{
+  flex:1;
+  height:10px;
+  background:#111;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:.4s;
+}
+
+.percent{
+  min-width:70px;
+  text-align:right;
+  color:var(--accent);
+  font-weight:600;
+}
+
+.section{
+  max-width:1200px;
+  margin:0 auto 40px;
+}
+
+.section h2{
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  text-align:center;
+}
+
+th{
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+
+td:first-child{text-align:left}
+
+tr:not(:last-child){
+  border-bottom:1px solid var(--border);
+}
+
+input[type=checkbox]{
+  width:18px;
+  height:18px;
+  accent-color:var(--success);
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  margin-top:60px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>JEE Prep 2026</h1>
+
+<div class="top">
+  <div id="daysLeft">⏳ Days Left: --</div>
+  <div style="display:flex; gap:12px;">
+    <button class="nav-btn" onclick="goBoards()">Boards 2026</button>
+    <div class="toggle" onclick="toggleTheme()">🌑 / ☀️</div>
+  </div>
+</div>
+
+<!-- PROGRESS SUMMARY -->
+<div class="box">
+  <div class="row">
+    <b>Overall</b>
+    <div class="progress"><div class="fill" id="overallBar"></div></div>
+    <div class="percent" id="overallPct">0%</div>
+  </div>
+  <div class="row">
+    Physics
+    <div class="progress"><div class="fill" id="phyBar"></div></div>
+    <div class="percent" id="phyPct">0%</div>
+  </div>
+  <div class="row">
+    Chemistry
+    <div class="progress"><div class="fill" id="chemBar"></div></div>
+    <div class="percent" id="chemPct">0%</div>
+  </div>
+  <div class="row">
+    Mathematics
+    <div class="progress"><div class="fill" id="mathBar"></div></div>
+    <div class="percent" id="mathPct">0%</div>
+  </div>
+</div>
+
+<div id="content"></div>
+
+<div class="footer">Tanishq Nauhwar</div>
+
+<script>
+/* Days left */
+const examDate = new Date("2026-01-24");
+document.getElementById("daysLeft").innerText =
+  "⏳ Days Left: " + Math.ceil((examDate - new Date()) / 86400000);
+
+/* Theme toggle */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.theme = document.body.classList.contains("light") ? "light" : "dark";
+}
+if(localStorage.theme === "light") document.body.classList.add("light");
+
+/* Navigation */
+function goBoards(){
+  window.location.href = "boards.html";
+}
+
+/* SYLLABUS */
+const syllabus = {
+  Physics: [
+    "Units & Dimensions","Kinematics","Laws of Motion","Work Power Energy",
+    "COM & Collision","Rotational Motion","Gravitation","Solids","Fluids",
+    "Thermodynamics","KTG","SHM","Waves","Electrostatics","Capacitors",
+    "Current Electricity","Magnetic Effects","EMI","AC","EM Waves",
+    "Ray Optics","Wave Optics","Dual Nature","Atoms & Nuclei","Semiconductor"
+  ],
+  Chemistry: [
+    "Mole Concept","Atomic Structure","Thermodynamics","Chemical Equilibrium",
+    "Ionic Equilibrium","Redox","Solutions","Electrochemistry",
+    "Chemical Kinetics","Surface Chemistry","Periodic Table",
+    "Chemical Bonding","Hydrogen","s-Block","p-Block","d & f Block",
+    "Coordination","GOC","Isomerism","Hydrocarbons","Haloalkanes",
+    "Alcohols Phenols Ethers","Aldehydes Ketones","Carboxylic Acids",
+    "Amines","Biomolecules","Polymers","Everyday Chemistry"
+  ],
+  Mathematics: [
+    "Sets","Functions","Quadratic","Sequences & Series","PnC","Binomial",
+    "Matrices","Determinants","Limits","Continuity & Differentiability",
+    "AOD","Indefinite Integration","Definite Integration",
+    "Differential Equations","Vectors","3D Geometry",
+    "Probability","Statistics","Mathematical Reasoning"
+  ]
+};
+
+const content = document.getElementById("content");
+
+function render(){
+  content.innerHTML="";
+  let total=0, done=0;
+  let phy=0, chem=0, math=0;
+
+  for(const sub in syllabus){
+    const sec=document.createElement("div");
+    sec.className="section";
+    sec.innerHTML=`
+      <h2>${sub}</h2>
+      <div class="box">
+        <table>
+          <tr>
+            <th>Chapter</th>
+            <th>Theory</th>
+            <th>PYQ</th>
+            <th>Test</th>
+          </tr>
+        </table>
+      </div>`;
+    const table=sec.querySelector("table");
+
+    syllabus[sub].forEach(ch=>{
+      const row=document.createElement("tr");
+      ["theory","pyq","test"].forEach(t=>{
+        total++;
+        if(localStorage.getItem(sub+ch+t)==="1"){
+          done++;
+          if(sub==="Physics") phy++;
+          if(sub==="Chemistry") chem++;
+          if(sub==="Mathematics") math++;
+        }
+      });
+
+      row.innerHTML=`
+        <td>${ch}</td>
+        <td><input type="checkbox" data-k="${sub+ch}theory"></td>
+        <td><input type="checkbox" data-k="${sub+ch}pyq"></td>
+        <td><input type="checkbox" data-k="${sub+ch}test"></td>`;
+      table.appendChild(row);
+    });
+
+    content.appendChild(sec);
+  }
+
+  document.querySelectorAll("input").forEach(cb=>{
+    const k=cb.dataset.k;
+    cb.checked = localStorage.getItem(k)==="1";
+    cb.onchange = ()=>{localStorage.setItem(k,cb.checked?"1":"0");render();}
+  });
+
+  const set=(bar,pct,val)=>{
+    document.getElementById(bar).style.width = val+"%";
+    document.getElementById(pct).innerText = val.toFixed(1)+"%";
+  };
+
+  set("overallBar","overallPct",(done/total)*100||0);
+  set("phyBar","phyPct",(phy/(syllabus.Physics.length*3))*100||0);
+  set("chemBar","chemPct",(chem/(syllabus.Chemistry.length*3))*100||0);
+  set("mathBar","mathPct",(math/(syllabus.Mathematics.length*3))*100||0);
+}
+
+render();
+</script>
+
+</body>
+</html>
